@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pg-perf
+    environment:
+      POSTGRES_PASSWORD: perf
+      POSTGRES_DB: pgperf
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgperf-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pgperf-data:
